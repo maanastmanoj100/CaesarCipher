@@ -1,0 +1,8 @@
+{
+  "name": "caesar-cipher",
+  "version": "1.0.0",
+  "description": "Caesar cipher web app",
+  "scripts": {
+    "dev": "npx live-server ./public --port=5000 --no-browser"
+  }
+}

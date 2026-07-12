@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Caesar Cipher</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Caesar Cipher</h1>
+    <p class="subtitle">Encrypt and decrypt text with the classical Caesar cipher</p>
+  </header>
+
+  <main>
+    <section class="panel encrypt">
+      <h2>Encryption</h2>
+
+      <label for="enc-input">Plaintext</label>
+      <textarea id="enc-input" rows="5">Hello, World!</textarea>
+
+      <div class="row">
+        <label for="enc-key">Key</label>
+        <input type="number" id="enc-key" value="3" min="-25" max="26" />
+        <button id="enc-btn">Encrypt</button>
+      </div>
+
+      <label for="enc-output">Ciphertext</label>
+      <textarea id="enc-output" rows="5" readonly></textarea>
+    </section>
+
+    <section class="panel decrypt">
+      <h2>Decryption</h2>
+
+      <label for="dec-input">Ciphertext</label>
+      <textarea id="dec-input" rows="5">Khoor, Zruog!</textarea>
+
+      <div class="row">
+        <label for="dec-key">Key</label>
+        <input type="number" id="dec-key" value="3" min="-25" max="26" />
+        <button id="dec-btn">Decrypt</button>
+      </div>
+
+      <label for="dec-output">Plaintext</label>
+      <textarea id="dec-output" rows="5" readonly></textarea>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
