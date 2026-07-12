@@ -2,12 +2,12 @@ import os
 from pathlib import Path
 from http.server import BaseHTTPRequestHandler
 
-PUBLIC_DIR = Path(__file__).resolve().parent.parent / "public"
+ROOT_DIR = Path(__file__).resolve().parent.parent
 
 CONTENT_TYPES = {
-    ".html": "text/html",
-    ".css": "text/css",
-    ".js": "application/javascript",
+    ".html": "text/html; charset=utf-8",
+    ".css": "text/css; charset=utf-8",
+    ".js": "application/javascript; charset=utf-8",
     ".json": "application/json",
     ".png": "image/png",
     ".svg": "image/svg+xml",
@@ -19,10 +19,10 @@ class handler(BaseHTTPRequestHandler):
     def do_GET(self) -> None:
         path = self.path.split("?")[0].lstrip("/")
 
-        if path in ("", "index.html"):
-            file_path = PUBLIC_DIR / "index.html"
+        if path in ("", "index.html", "/"):
+            file_path = ROOT_DIR / "index.html"
         else:
-            file_path = PUBLIC_DIR / path
+            file_path = ROOT_DIR / path
 
         if not file_path.exists() or not file_path.is_file():
             self.send_response(404)
